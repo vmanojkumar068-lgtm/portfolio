@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manoj Kumar Velagala — Full-Stack & AI/ML Engineer</title>
+<meta name="description" content="Manoj Kumar Velagala — B.Tech CSE student, full-stack developer and AI/ML engineer intern.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E7E7DA;
+    --paper-2:#F2F1E7;
+    --line:rgba(27,36,48,0.14);
+    --line-soft:rgba(27,36,48,0.08);
+    --ink:#1C2430;
+    --ink-soft:#5B6270;
+    --amber:#C1762A;
+    --amber-ink:#7A4413;
+    --teal:#2F6F62;
+    --teal-ink:#1D4740;
+    --tape-a:#D9B25C;
+    --tape-b:#7FA79A;
+    --tape-c:#C98A66;
+    --shadow: 0 1px 0 rgba(27,36,48,0.06);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+  }
+  a{color:inherit;}
+  section{
+    max-width:1080px;
+    margin:0 auto;
+    padding:96px 32px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;
+    height:1px;
+    background:var(--amber);
+  }
+
+  /* NAV */
+  nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 32px;
+    background:rgba(231,231,218,0.86);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+  }
+  .brand span{color:var(--amber);}
+  .nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+    margin:0; padding:0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.04em;
+  }
+  .nav-links a{
+    text-decoration:none;
+    color:var(--ink-soft);
+    padding-bottom:3px;
+    border-bottom:1px solid transparent;
+    transition:color .2s, border-color .2s;
+  }
+  .nav-links a:hover, .nav-links a.active{
+    color:var(--ink);
+    border-color:var(--amber);
+  }
+  .nav-toggle{display:none;}
+
+  /* HERO */
+  .hero{
+    padding-top:180px;
+    padding-bottom:80px;
+    position:relative;
+  }
+  .hero-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:28px;
+    color:var(--teal-ink);
+  }
+  .hero-tag .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--teal);
+  }
+  .hero h1{
+    font-size:clamp(40px, 6.4vw, 76px);
+    line-height:1.02;
+    max-width:900px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--amber-ink);
+  }
+  .hero p.lede{
+    max-width:600px;
+    font-size:18px;
+    color:var(--ink-soft);
+    margin:28px 0 36px;
+  }
+  .hero-cta{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:56px;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.03em;
+    text-decoration:none;
+    padding:13px 22px;
+    border-radius:2px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid var(--ink);
+    transition:transform .15s, background .15s, color .15s;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper-2);
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    background:var(--amber-ink);
+    border-color:var(--amber-ink);
+  }
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+  }
+  .btn-ghost:hover{
+    transform:translateY(-2px);
+    background:var(--paper-2);
+  }
+  .stat-strip{
+    display:flex;
+    gap:0;
+    flex-wrap:wrap;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .stat{
+    flex:1;
+    min-width:150px;
+    padding:20px 24px 20px 0;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:'Fraunces', serif;
+    font-size:30px;
+    font-weight:600;
+    color:var(--amber-ink);
+  }
+  .stat .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+
+  /* SECTION HEADS */
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:48px;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.6vw,40px);
+  }
+
+  /* ABOUT */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  .about-grid p{
+    color:var(--ink-soft);
+    font-size:16.5px;
+    margin:0 0 18px;
+  }
+  .about-grid p strong{color:var(--ink); font-weight:600;}
+  .index-card{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 26px 22px;
+    position:relative;
+    box-shadow:var(--shadow);
+  }
+  .index-card::before{
+    content:'EDUCATION';
+    position:absolute;
+    top:-11px; left:22px;
+    background:var(--teal);
+    color:#EFF6F3;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    padding:3px 10px;
+    border-radius:2px;
+  }
+  .index-card h3{
+    font-size:20px;
+    margin-top:10px;
+  }
+  .index-card .school{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+  .index-card .cgpa{
+    margin-top:16px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    display:flex;
+    justify-content:space-between;
+    border-top:1px dashed var(--line);
+    padding-top:14px;
+  }
+  .cgpa .val{color:var(--amber-ink); font-weight:500;}
+
+  /* SKILLS */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .skill-panel{
+    background:var(--paper-2);
+    padding:26px 24px;
+  }
+  .skill-panel .cat{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--teal-ink);
+    margin-bottom:14px;
+  }
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    padding:5px 10px;
+    border:1px solid var(--line);
+    border-radius:2px;
+    background:var(--paper);
+  }
+
+  /* EXPERIENCE */
+  .timeline{
+    position:relative;
+    padding-left:32px;
+    border-left:1px solid var(--line);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:52px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    left:-37px; top:4px;
+    width:11px;height:11px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--amber);
+  }
+  .tl-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:0.03em;
+    margin-bottom:8px;
+  }
+  .tl-item h3{
+    font-size:22px;
+    margin-bottom:2px;
+  }
+  .tl-org{
+    font-size:14.5px;
+    color:var(--amber-ink);
+    margin-bottom:14px;
+    font-weight:500;
+  }
+  .tl-item ul{
+    margin:0;
+    padding-left:18px;
+    color:var(--ink-soft);
+    font-size:15px;
+  }
+  .tl-item li{margin-bottom:6px;}
+
+  /* PROJECTS — corkboard */
+  .corkboard{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:48px 40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+    gap:36px;
+  }
+  .card{
+    background:#FBFAF2;
+    border:1px solid var(--line);
+    padding:26px 24px 24px;
+    position:relative;
+    box-shadow:0 6px 16px rgba(27,36,48,0.08);
+    transition:transform .2s;
+  }
+  .card:nth-child(1){transform:rotate(-1.2deg);}
+  .card:nth-child(2){transform:rotate(1deg);}
+  .card:hover{transform:rotate(0deg) translateY(-4px);}
+  .tape{
+    position:absolute;
+    top:-12px; left:50%;
+    transform:translateX(-50%) rotate(-2deg);
+    width:76px; height:24px;
+    opacity:0.85;
+  }
+  .card:nth-child(1) .tape{background:var(--tape-a);}
+  .card:nth-child(2) .tape{background:var(--tape-b);}
+  .card .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.07em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+    margin-top:6px;
+  }
+  .card h3{
+    font-size:20px;
+    margin-bottom:12px;
+  }
+  .card p{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin:0 0 8px;
+  }
+  .card ul{
+    margin:12px 0 16px;
+    padding-left:18px;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .card ul li{margin-bottom:6px;}
+  .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:14px;
+  }
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    padding:4px 9px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    color:var(--ink-soft);
+  }
+
+  /* CERTS */
+  .cert-list{
+    border-top:1px solid var(--line);
+  }
+  .cert-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:20px 4px;
+    border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .cert-left{
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .seal{
+    width:38px; height:38px;
+    border-radius:50%;
+    border:1.5px solid var(--amber);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--amber-ink);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    flex-shrink:0;
+  }
+  .cert-title{font-weight:500; font-size:15.5px;}
+  .cert-sub{font-size:13px; color:var(--ink-soft); margin-top:2px;}
+  .cert-id{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+  }
+
+  /* CONTACT */
+  .contact-wrap{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+  }
+  .contact-wrap h2{
+    font-size:clamp(32px,4.4vw,52px);
+    line-height:1.08;
+  }
+  .contact-wrap h2 em{
+    font-style:italic;
+    color:var(--amber-ink);
+    font-weight:500;
+  }
+  .contact-list{
+    margin-top:32px;
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .contact-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+    text-decoration:none;
+    color:var(--ink);
+  }
+  .contact-row .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .contact-row .v{
+    font-size:15.5px;
+    font-weight:500;
+  }
+  .contact-row .arrow{
+    color:var(--amber-ink);
+    transition:transform .2s;
+  }
+  .contact-row:hover .arrow{transform:translateX(4px);}
+  .contact-note{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    padding:28px;
+    border-radius:var(--radius);
+    align-self:start;
+  }
+  .contact-note .eyebrow{margin-bottom:14px;}
+  .contact-note p{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:32px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  footer a{text-decoration:none;}
+  footer a:hover{color:var(--amber-ink);}
+
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  @media (max-width:820px){
+    .about-grid, .contact-wrap{grid-template-columns:1fr;}
+    .nav-links{
+      position:fixed;
+      top:64px; right:0;
+      background:var(--paper-2);
+      border:1px solid var(--line);
+      flex-direction:column;
+      padding:18px 24px;
+      gap:16px;
+      transform:translateX(110%);
+      transition:transform .25s ease;
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-toggle{
+      display:block;
+      background:none;
+      border:1px solid var(--line);
+      padding:8px 10px;
+      font-family:'IBM Plex Mono', monospace;
+      cursor:pointer;
+    }
+    section{padding:72px 20px;}
+    .hero{padding-top:140px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    .card, .btn, .contact-row .arrow{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">MKV<span>.</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle mono" id="navToggle" aria-label="Toggle menu">☰</button>
+</nav>
+
+<section id="home" class="hero">
+  <div class="hero-tag"><span class="dot"></span>Open to internships & full-stack / AI-ML roles</div>
+  <h1>Manoj Kumar Velagala<br><em>builds with data, and ships full-stack.</em></h1>
+  <p class="lede">B.Tech CSE student in Hyderabad. Six months deep in applied AI/ML, backed by hands-on projects across React, Node.js and Spring Boot — I like problems where data and product design meet.</p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">View my work →</a>
+    <a href="#contact" class="btn btn-ghost">Get in touch</a>
+  </div>
+  <div class="stat-strip">
+    <div class="stat"><div class="num">8.3</div><div class="label">CGPA / 10</div></div>
+    <div class="stat"><div class="num">6mo</div><div class="label">AI/ML Internship</div></div>
+    <div class="stat"><div class="num">02</div><div class="label">Shipped Projects</div></div>
+    <div class="stat"><div class="num">2027</div><div class="label">Graduating</div></div>
+  </div>
+</section>
+
+<section id="about" class="reveal">
+  <div class="eyebrow">Field note 01 — about</div>
+  <div class="about-grid">
+    <div>
+      <h2 style="margin-bottom:22px;">A CS student who prefers <em style="font-style:italic; color:var(--amber-ink);">shipping</em> over slides.</h2>
+      <p>I'm a <strong>B.Tech Computer Science</strong> student with hands-on experience across full-stack web development, data analytics, and AI/ML — built through academic projects and a structured industry internship.</p>
+      <p>I completed a <strong>6-month Artificial Intelligence and Machine Learning internship</strong> under the National Educational Alliance for Technology (NEAT) program, which sharpened both my technical fundamentals and my ability to bridge classroom learning with real-world application.</p>
+      <p>Outside coursework, I care about projects with a clear point — like connecting people with surplus food to those who need it, or turning raw academic data into insight that actually helps a student improve. I'm eager to bring that same instinct to internships and collaborative teams.</p>
+    </div>
+    <div class="index-card">
+      <h3>B.Tech, Computer Science & Engineering</h3>
+      <div class="school">Christu Jyothi Institute of Technology & Science, Hyderabad</div>
+      <div class="cgpa"><span>Current standing</span><span class="val">CGPA 8.3 / 10</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Field note 02 — toolkit</div>
+      <h2>What I build with.</h2>
+    </div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-panel">
+      <div class="cat">Languages</div>
+      <div class="chip-row">
+        <span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">Python</span>
+      </div>
+    </div>
+    <div class="skill-panel">
+      <div class="cat">Frontend</div>
+      <div class="chip-row">
+        <span class="chip">React.js</span><span class="chip">HTML5</span><span class="chip">CSS3</span>
+      </div>
+    </div>
+    <div class="skill-panel">
+      <div class="cat">Backend</div>
+      <div class="chip-row">
+        <span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Spring Boot</span>
+      </div>
+    </div>
+    <div class="skill-panel">
+      <div class="cat">Databases</div>
+      <div class="chip-row">
+        <span class="chip">MySQL</span>
+      </div>
+    </div>
+    <div class="skill-panel">
+      <div class="cat">Tools & Platforms</div>
+      <div class="chip-row">
+        <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Render</span><span class="chip">Postman</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="reveal">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Field note 03 — experience</div>
+      <h2>Where I've worked.</h2>
+    </div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">Oct 2025 — Apr 2026</div>
+      <h3>AI & Machine Learning Engineer Intern</h3>
+      <div class="tl-org">Blackbucks Education Pvt. Ltd. — NEAT Program</div>
+      <ul>
+        <li>Completed a 6-month long-term internship in Artificial Intelligence and Machine Learning Engineering, conducted under the National Educational Alliance for Technology (NEAT) initiative.</li>
+        <li>Gained practical exposure through structured training, hands-on assignments, and project-based learning, strengthening understanding of industry-relevant AI/ML concepts.</li>
+        <li>Bridged the gap between academic learning and real-world industry applications, improving problem-solving, technical, and project-development skills.</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Jan 2026 — Present</div>
+      <h3>Campus Partner</h3>
+      <div class="tl-org">TooClarity</div>
+      <ul>
+        <li>Selected as Campus Partner to represent TooClarity at Christu Jyothi Institute of Technology & Science, helping students discover learning and career opportunities.</li>
+        <li>Gained leadership and campus engagement experience in a startup environment with performance-based rewards and recognition.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Field note 04 — case files</div>
+      <h2>Things I've built.</h2>
+    </div>
+  </div>
+  <div class="corkboard">
+    <div class="card">
+      <div class="tape"></div>
+      <div class="kicker">College Project · Data Analytics</div>
+      <h3>Predictive Academic Success Analytics & Performance Optimization Platform</h3>
+      <ul>
+        <li>Built a data analytics platform to predict student academic performance and identify factors affecting learning outcomes.</li>
+        <li>Analyzed academic data to generate insights aimed at optimizing student performance and success rates.</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Data Analytics</span><span class="tag">Python</span><span class="tag">Predictive Modeling</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tape"></div>
+      <div class="kicker">Personal Project · Social Impact</div>
+      <h3>Hunger Zero Hub</h3>
+      <ul>
+        <li>Designed a platform connecting people willing to donate surplus food from hotels, hostels, colleges, homes, and functions to those in need, including orphaned individuals in hostels.</li>
+        <li>Built the application using Java, HTML, and CSS to enable easy listing and connection between food donors and recipients.</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Java</span><span class="tag">HTML</span><span class="tag">CSS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications" class="reveal">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Field note 05 — verified</div>
+      <h2>Certifications.</h2>
+    </div>
+  </div>
+  <div class="cert-list">
+    <div class="cert-row">
+      <div class="cert-left">
+        <div class="seal">✓</div>
+        <div>
+          <div class="cert-title">6-Month Internship in Artificial Intelligence and ML Engineering</div>
+          <div class="cert-sub">Blackbucks Education Pvt. Ltd. — NEAT Program</div>
+        </div>
+      </div>
+      <div class="cert-id">ID: BBEDAPSCHE2026LT03391</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="contact-wrap">
+    <div>
+      <div class="eyebrow">Field note 06 — contact</div>
+      <h2>Let's build <em>something</em> together.</h2>
+      <div class="contact-list">
+        <a class="contact-row" href="mailto:vmanojkumar068@gmail.com">
+          <div><div class="k">Email</div><div class="v">vmanojkumar068@gmail.com</div></div>
+          <span class="arrow">→</span>
+        </a>
+        <a class="contact-row" href="https://www.linkedin.com/in/velagala-manoj-kumar-877104361" target="_blank" rel="noopener">
+          <div><div class="k">LinkedIn</div><div class="v">velagala-manoj-kumar</div></div>
+          <span class="arrow">→</span>
+        </a>
+        <a class="contact-row" href="https://github.com/vmanojkumar068-lgtm" target="_blank" rel="noopener">
+          <div><div class="k">GitHub</div><div class="v">vmanojkumar068-lgtm</div></div>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-note">
+      <div class="eyebrow" style="margin-bottom:10px;">Currently</div>
+      <p>Wrapping up a Campus Partner role with TooClarity while looking for my next internship in full-stack development or applied AI/ML. Based in Hyderabad, open to remote and on-site opportunities.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Manoj Kumar Velagala.</div>
+  <div style="display:flex; gap:20px;">
+    <a href="mailto:vmanojkumar068@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/velagala-manoj-kumar-877104361" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/vmanojkumar068-lgtm" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        navAnchors.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector('.nav-links a[href="#' + entry.target.id + '"]');
+        if(active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(s => spy.observe(s));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
